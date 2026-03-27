@@ -6,7 +6,10 @@ It searches multiple sources, follows promising leads, and writes structured mar
 
 ## Video demo
 
-- quick walkthrough: `media/scout-oss-quickstart.mp4`
+[![Scout OSS quickstart demo](media/scout-oss-quickstart-preview.gif)](media/scout-oss-quickstart.mp4)
+
+- inline preview: `media/scout-oss-quickstart-preview.gif`
+- full video: `media/scout-oss-quickstart.mp4`
 
 ## Why Scout
 
