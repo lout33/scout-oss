@@ -4,6 +4,10 @@ Scout OSS is a local web research agent and mission-driven intelligence scanner.
 
 It searches multiple sources, follows promising leads, and writes structured markdown briefs. Use it for open-source discovery, trend monitoring, opportunity scouting, builder research, and technical signal tracking.
 
+## Video demo
+
+- quick walkthrough: `media/scout-oss-quickstart.mp4`
+
 ## Why Scout
 
 - local-first: run it from your machine, keep your workflow in files
@@ -158,6 +162,7 @@ By default Scout writes markdown briefs to:
 Sample output shape:
 
 - `examples/sample-brief.md`
+- quick video walkthrough: `media/scout-oss-quickstart.mp4`
 
 ## Working adapters
 
