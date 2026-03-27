@@ -1,8 +1,24 @@
 # Scout OSS
 
-Mission-driven web scout that scans multiple sources, follows promising leads, and writes structured markdown briefs.
+Scout OSS is a local web research agent and mission-driven intelligence scanner.
 
-It is built for people who want a local, markdown-first research agent instead of another chat wrapper.
+It searches multiple sources, follows promising leads, and writes structured markdown briefs. Use it for open-source discovery, trend monitoring, opportunity scouting, builder research, and technical signal tracking.
+
+## Why Scout
+
+- local-first: run it from your machine, keep your workflow in files
+- markdown-first: every run ends as a readable brief, not a chat log
+- mission-driven: tell it what to hunt, not just what to answer
+- multi-source: combine Hacker News, GitHub, Jina Reader, and more as adapters are added
+- skill-friendly: use it directly from CLI or as an OpenCode skill
+
+## Best use cases
+
+- find open-source AI tools worth tracking
+- monitor technical trends and product launches
+- scout grants, fellowships, hackathons, and programs
+- discover builders publishing interesting work in public
+- generate recurring research briefs for a niche
 
 ## What works today
 
@@ -12,11 +28,11 @@ It is built for people who want a local, markdown-first research agent instead o
 - local memory file for dedupe across runs
 - working adapters: Hacker News, GitHub, Jina Reader
 
-## What is still limited
+## Current limitations
 
-- many adapters are not ported yet: `exa`, `reddit`, `youtube`, `tavily`, `gemini`, `linkedin`, `lobsters`, `x`
+- many adapters are still being ported: `exa`, `reddit`, `youtube`, `tavily`, `gemini`, `linkedin`, `lobsters`, `x`
 - GitHub trending is approximated through the GitHub Search API
-- best experience right now is technical signal scanning with the working adapters
+- right now the strongest experience is technical signal scanning with the working adapters
 
 ## Install
 
@@ -27,7 +43,7 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-If you already downloaded or copied the folder, just start at:
+If you already downloaded or copied the folder, start here:
 
 ```bash
 cd scout-oss
@@ -35,22 +51,11 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Then edit `.env` and add what you actually use.
+Then edit `.env` and set the backend you want.
 
-Minimum useful setup:
+## Model backends
 
-- `SCOUT_MODEL=gpt-5.4`
-- Codex auth via `codex login --device-auth`
-
-Optional:
-
-- `ANTHROPIC_API_KEY` if you want Anthropic instead of Codex
-- `JINA_API_KEY` if you want higher-rate Jina Reader access
-- `GITHUB_TOKEN` if you want higher-rate GitHub API access
-
-## Model support
-
-Scout can run with three backends:
+Scout supports three backend paths:
 
 - `gpt-*` models through Codex auth
 - Anthropic models through `ANTHROPIC_API_KEY`
@@ -64,40 +69,43 @@ Examples:
 - `SCOUT_MODEL=sonnet`
 - `SCOUT_MODEL=haiku`
 
-How selection works:
+Selection logic:
 
 - if the model starts with `gpt-` and Codex auth exists, Scout uses Codex
 - else if `AWS_BEARER_TOKEN_BEDROCK` is set, Scout uses Bedrock
 - else if `ANTHROPIC_API_KEY` is set, Scout uses Anthropic directly
 
-Set the model either in `.env`:
+Minimum useful setup:
 
-```bash
-SCOUT_MODEL=gpt-5.4
-```
+- `SCOUT_MODEL=gpt-5.4`
+- `codex login --device-auth`
 
-or per run:
+Optional env vars:
 
-```bash
-python agent.py --model gpt-5.4 --mission "Find 3 interesting technical signals from today" --tokens 5000
-python agent.py --model claude-sonnet-4-6 --mission "Find open-source agent tooling worth tracking" --tokens 5000
-```
+- `ANTHROPIC_API_KEY`
+- `AWS_BEARER_TOKEN_BEDROCK`
+- `JINA_API_KEY`
+- `GITHUB_TOKEN`
+- `SCOUT_OUTPUT_DIR`
+- `SCOUT_CONTEXT_DIR`
+- `SCOUT_MEMORY_FILE`
+- `SCOUT_LOOP_INTERVAL_MINUTES`
 
-## Direct CLI usage
+## Quickstart
 
-Quick run:
+Run a direct scan:
 
 ```bash
 python agent.py --mission "Find 3 interesting technical signals from today" --tokens 5000
 ```
 
-Low-cost helper:
+Cheap helper:
 
 ```bash
 ./quick.sh --mission "Find 2 interesting GitHub repos from this week"
 ```
 
-Standard run:
+Standard wrapper:
 
 ```bash
 ./scout.sh --tokens 20000 --mission "Find open-source agent tooling worth tracking"
@@ -115,26 +123,17 @@ Loop mode:
 ./scout.sh --tokens 10000 --interval 60 --loop --mission "Track daily technical signals"
 ```
 
-## Output
+## Example missions
 
-By default Scout writes briefs to:
-
-- `./inbox/`
-
-You can change that with:
-
-- `SCOUT_OUTPUT_DIR`
-
-Other useful env vars:
-
-- `SCOUT_CONTEXT_DIR`
-- `SCOUT_MEMORY_FILE`
-- `SCOUT_LOOP_INTERVAL_MINUTES`
-- `SCOUT_MODEL`
+- `Find 3 interesting technical signals from the last 48 hours`
+- `Find open-source AI tooling shipped this week`
+- `Find grants, fellowships, or programs with real deadlines`
+- `Find builders publishing concrete experiments in public`
+- `Find AI developer tools with real traction on GitHub and Hacker News`
 
 ## OpenCode skill usage
 
-You can also install or copy this repo as an OpenCode skill.
+Scout can also run as an OpenCode skill.
 
 Expected layout:
 
@@ -148,14 +147,17 @@ scout-oss/
   adapters/
 ```
 
-Then run it through the skill entrypoint or use the commands directly from the repo folder.
+Then use the skill entrypoint or run the commands directly from the repo folder.
 
-## Example missions
+## Output
 
-- `Find 3 interesting technical signals from the last 48 hours`
-- `Find open-source AI tooling shipped this week`
-- `Find grants, fellowships, or programs with real deadlines`
-- `Find builders publishing concrete experiments in public`
+By default Scout writes markdown briefs to:
+
+- `./inbox/`
+
+Sample output shape:
+
+- `examples/sample-brief.md`
 
 ## Working adapters
 
@@ -173,12 +175,16 @@ Then run it through the skill entrypoint or use the commands directly from the r
 - `examples/sample-brief.md` - sample output shape
 - `SKILL.md` - OpenCode skill entry
 
-## First-time sanity check
+## First-run smoke test
 
-After install, this should work:
+This should work after setup:
 
 ```bash
 python agent.py --mission "Use hn_front, github_trending, and jina_read to find 2 interesting technical signals from today and write a brief." --tokens 2500
 ```
 
 If setup is correct, Scout writes a markdown brief to `inbox/`.
+
+## Positioning
+
+Scout OSS is for people who want a local research agent, not just an LLM chat window. If you care about research automation, open-source discovery, technical trend monitoring, or markdown-first agent workflows, this repo is for you.

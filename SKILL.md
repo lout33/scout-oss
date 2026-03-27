@@ -1,12 +1,12 @@
 ---
 name: scout
-description: Run a local mission-driven web scout that searches multiple sources and writes markdown intelligence briefs. Best for technical signal scanning, opportunity scouting, and builder discovery.
+description: Run a local web research agent and mission-driven intelligence scanner that searches multiple sources and writes markdown briefs. Best for trend monitoring, opportunity scouting, builder discovery, and technical signal scanning.
 allowed-tools: [Bash, Read]
 ---
 
 # Scout
 
-Mission-driven local scout backed by the files in this directory.
+Mission-driven local web research agent backed by the files in this directory.
 
 ## What it does
 
@@ -14,6 +14,13 @@ Mission-driven local scout backed by the files in this directory.
 - calls source adapters to gather signal
 - follows promising leads
 - writes a markdown brief to `inbox/`
+
+Best for:
+
+- technical trend monitoring
+- open-source discovery
+- opportunity scouting
+- builder and ecosystem research
 
 ## Working adapters
 
